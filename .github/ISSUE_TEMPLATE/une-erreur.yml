@@ -1,0 +1,14 @@
+name: Une erreur dans une commune
+description: Un fait faux, un nom mal écrit, une source à revoir
+body:
+  - type: input
+    id: commune
+    attributes: { label: "Quelle commune ?", placeholder: "Gien, 45155" }
+    validations: { required: true }
+  - type: textarea
+    id: fait
+    attributes: { label: "Qu'est-ce qui ne va pas ?", description: "La phrase affichée, et ce qu'il faudrait lire. Ne rien écrire de personnel : ce message est public." }
+    validations: { required: true }
+  - type: input
+    id: source
+    attributes: { label: "Une source pour vérifier", placeholder: "Une adresse, si possible" }

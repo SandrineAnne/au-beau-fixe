@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Au beau fixe : ce qui rend chaque commune fière</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Une carte de France où chaque commune est une montgolfière. On cherche la sienne, on voit ce qui la rend fière, on imprime sa carte postale. Gratuit, libre, à partir des données publiques.">
+<meta property="og:type" content="website"><meta property="og:locale" content="fr_FR">
+<meta property="og:title" content="Au beau fixe : 34 868 communes, chacune a de quoi être fière">
+<meta property="og:description" content="Cherchez la vôtre. La carte de France des bonnes nouvelles, tirées des données publiques.">
+<meta property="og:image" content="https://sandrineanne.github.io/au-beau-fixe/images/partage.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
+<style>
+/*POLICE*/
+:root{--soleil:#FFD12B;--encre:#17203F;--doux:#52597A;--papier:#fff;--ciel:#DCE9FB;--creme:#FFF6DA}
+*{box-sizing:border-box;margin:0}html{scroll-behavior:smooth}@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{font:400 19px/1.5 Gabarito,system-ui,sans-serif;color:var(--encre);background:var(--papier)}
+a{color:inherit;text-underline-offset:.18em;text-decoration-thickness:1.5px}a:focus-visible,button:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid #2547B8;outline-offset:3px;border-radius:8px}
+h1,h2,h3{line-height:1.05;font-weight:700;letter-spacing:-.01em;text-wrap:balance}h2{font-size:clamp(34px,5vw,58px)}h3{font-size:25px;line-height:1.15}
+.d{width:min(1160px,100% - 40px);margin-inline:auto}p{max-width:62ch}.saut{position:absolute;left:-999px}.saut:focus{left:12px;top:12px;background:#fff;padding:10px 14px;z-index:9;border-radius:10px}
+/* ouverture : le ciel, la recherche, et la vraie carte en dessous */
+.haut{background:var(--soleil);position:relative;overflow:hidden;padding:clamp(40px,7vw,92px) 0 0}
+.haut .d{position:relative;z-index:2}.haut h1{font-size:clamp(64px,12.4vw,168px);line-height:.9;letter-spacing:-.03em}
+.haut .dit{font-size:clamp(22px,2.7vw,32px);line-height:1.25;margin:22px 0 30px;max-width:26em;font-weight:500}
+form{display:flex;gap:10px;max-width:640px;background:#fff;border:3px solid var(--encre);border-radius:20px;padding:7px}form input{flex:1;min-width:0;border:0;background:none;font:500 22px Gabarito,sans-serif;color:inherit;padding:10px 14px}form input::placeholder{color:#5E6582}
+.b{display:inline-block;border:0;border-radius:13px;background:var(--encre);color:#fff;font:600 19px/1.1 Gabarito,sans-serif;padding:15px 22px;text-decoration:none;cursor:pointer}.b:hover{background:#2547B8}
+.haut .ou{margin-top:14px;font-size:17px}.vue{display:block;margin:clamp(30px,5vw,60px) auto 0;border-radius:18px 18px 0 0;overflow:hidden;box-shadow:0 0 0 3px var(--encre);background:#fff}.vue img{display:block;width:100%;height:auto}
+.vol{position:absolute;z-index:1}.vol svg{width:100%;height:auto;display:block;animation:flotte 9s ease-in-out infinite alternate}@keyframes flotte{from{transform:translateY(-10px) rotate(-2deg)}to{transform:translateY(12px) rotate(2.5deg)}}@media(prefers-reduced-motion:reduce){.vol svg{animation:none}}
+/* trésors : les fenêtres de l'outil, posées sur une même ligne d'horizon */
+.tresors{background:var(--creme);padding:clamp(64px,9vw,120px) 0}.tresors>.d>p{margin:16px 0 44px}
+.rang{display:grid;grid-template-columns:repeat(4,1fr);gap:46px 26px}.rang figure{display:flex;flex-direction:column;gap:14px}.rang img{width:100%;max-width:230px;height:auto}.rang b{display:block;font-size:21px;line-height:1.15;margin-bottom:5px}.rang figcaption{font-size:17px;line-height:1.38;color:#3B4366}.rang a{color:var(--encre)}
+/* trois gestes */
+.gestes{padding:clamp(64px,9vw,120px) 0;display:grid;gap:clamp(56px,8vw,104px)}.geste{display:grid;grid-template-columns:5fr 7fr;gap:clamp(26px,5vw,72px);align-items:center}.geste:nth-of-type(even){grid-template-columns:7fr 5fr}.geste:nth-of-type(even)>div{order:2}.geste p{margin-top:14px}.geste img{width:100%;height:auto;border-radius:16px;box-shadow:0 0 0 1px #D9DFEC,14px 16px 0 var(--ciel);display:block}
+/* la règle du jeu */
+.regle{background:var(--encre);color:#fff;padding:clamp(64px,9vw,120px) 0}.regle .d{display:grid;grid-template-columns:1fr 1fr;gap:40px clamp(30px,6vw,90px)}.regle h2{grid-column:1/-1}.regle ul{padding:0;list-style:none;display:grid;gap:20px}.regle li{padding-left:44px;position:relative;font-size:20px;line-height:1.4}.regle li svg{position:absolute;left:-6px;top:-4px;width:40px;height:40px}.regle li b{color:var(--soleil);font-weight:600}
+/* ouvrir, garder, partager */
+.garder{padding:clamp(64px,9vw,120px) 0}.garder dl{display:grid;grid-template-columns:minmax(9em,14em) 1fr;gap:0 34px;margin-top:38px}.garder dt,.garder dd{padding:24px 0;border-top:2px solid var(--encre)}.garder dt{font-weight:700;font-size:23px;line-height:1.15}.garder dd>*+*{margin-top:12px}
+code,pre{font:15px/1.5 ui-monospace,Menlo,Consolas,monospace}pre{background:#EEF2FA;border-radius:12px;padding:14px 16px;white-space:pre-wrap;overflow-wrap:anywhere;max-width:none}dd code{background:#EEF2FA;border-radius:6px;padding:2px 6px}
+.lien{background:none;border:2px solid var(--encre);border-radius:999px;font:600 17px Gabarito,sans-serif;color:inherit;padding:9px 18px;cursor:pointer}.lien:hover{background:var(--creme)}
+.savoir{background:var(--ciel);padding:clamp(56px,8vw,100px) 0}.savoir ul{margin:26px 0 0;padding-left:1.1em;display:grid;gap:12px;max-width:70ch}
+footer{background:var(--soleil);padding:44px 0 52px;font-size:17px}footer p+p{margin-top:8px}
+@media(max-width:940px){.rang{grid-template-columns:repeat(2,1fr)}.geste,.geste:nth-of-type(even),.regle .d{grid-template-columns:1fr}.geste:nth-of-type(even)>div{order:0}.vol.loin{display:none}}
+@media(max-width:560px){body{font-size:18px}.rang{gap:34px 18px}.garder dl{grid-template-columns:1fr}.garder dd{border:0;padding-top:0}.garder dt{padding-bottom:10px}form{flex-wrap:wrap}form .b{width:100%}.vol{display:none}}
+</style>
+</head>
+<body>
+<a class="saut" href="#suite">Aller au contenu</a>
+<header class="haut">
+  <div class="vol" style="right:7%;top:70px;width:clamp(120px,17vw,250px)" aria-hidden="true">{{BALLON0}}</div>
+  <div class="vol loin" style="right:3%;top:350px;width:92px" aria-hidden="true">{{BALLON8}}</div>
+  <div class="d">
+    <h1>Au beau fixe</h1>
+    <p class="dit">34 868 communes en France. Chacune a de quoi être fière, et les données publiques le prouvent.</p>
+    <form action="./" id="f"><label class="saut" for="q" style="position:absolute">Nom de la commune</label><input id="q" type="search" placeholder="Quelle commune ?" autocomplete="off" spellcheck="false" aria-label="Nom de la commune"><button class="b" type="submit">Chercher</button></form>
+    <p class="ou"><a href="./">Ouvrir la carte de France</a></p>
+    <a class="vue" href="./"><img src="images/accueil.webp" width="1700" height="1062" alt="La carte de France couverte de montgolfières, une par commune, avec la Corse et l’outre-mer"></a>
+  </div>
+</header>
+<main id="suite">
+<section class="tresors"><div class="d">
+  <h2>Des trésors qu’on n’attendait pas</h2>
+  <p>Une rivière qui a donné son nom à une vallée de Mars, une cloche de 1239, une adresse qui fait sourire. Ils dormaient dans des fichiers officiels.</p>
+  <div class="rang">
+    <figure><img src="images/scene-mars.webp" width="460" height="420" alt="" loading="lazy"><figcaption><b>Jusqu’à Mars</b>La Loire passe à <a href="./#45155">Gien</a>. Les astronomes ont donné son nom à une vallée de la planète, Loire Valles en latin.</figcaption></figure>
+    <figure><img src="images/scene-plaque.webp" width="460" height="420" alt="" loading="lazy"><figcaption><b>Une adresse qui fait sourire</b>À <a href="./#31057">Belberaud</a>, on peut habiter chemin du Paradis.</figcaption></figure>
+    <figure><img src="images/scene-cloche.webp" width="460" height="420" alt="" loading="lazy"><figcaption><b>Une cloche de 1239</b>Elle est à <a href="./#18252">Sidiailles</a>, dans le Cher, et elle est protégée.</figcaption></figure>
+    <figure><img src="images/scene-meteorite.webp" width="460" height="420" alt="" loading="lazy"><figcaption><b>Un cadeau du ciel</b>Une météorite est tombée à <a href="./#52113">Chassigny</a> en 1815. Le monde entier l’appelle par ce nom.</figcaption></figure>
+    <figure><img src="images/scene-chevalet.webp" width="460" height="420" alt="" loading="lazy"><figcaption><b>Posée sur un chevalet</b>Vincent van Gogh et Émile Bernard ont peint <a href="./#92024">Clichy</a>.</figcaption></figure>
+    <figure><img src="images/scene-clap.webp" width="460" height="420" alt="" loading="lazy"><figcaption><b>Silence, on tourne</b>« Le Cheval d’orgueil » a été tourné à <a href="./#29218">Pont-Croix</a>.</figcaption></figure>
+    <figure><img src="images/scene-nuit.webp" width="460" height="420" alt="" loading="lazy"><figcaption><b>Les étoiles sont de retour</b>À <a href="./#81139">Lautrec</a>, dans le Tarn, la nuit a perdu 97 % de sa lumière en dix ans, vue du ciel.</figcaption></figure>
+    <figure><img src="images/scene-volcan.webp" width="460" height="420" alt="" loading="lazy"><figcaption><b>Un volcan pour voisin</b>La Montagne Pelée veille sur <a href="./#97225">Saint-Pierre</a>, en Martinique.</figcaption></figure>
+  </div>
+</div></section>
+<section class="d gestes" aria-label="Ce qu’on peut faire">
+  <div class="geste"><div><h2>Chercher la sienne</h2><p>Le nom suffit. La carte s’approche, la commune se soulève et dit ce qui la rend fière. Chaque fait donne sa source et sa règle de calcul.</p><p>Dessous : une phrase prête à dire, les autres fiertés, et les communes qui partagent la même.</p></div><img src="images/fiche.webp" width="1700" height="1062" alt="La fiche de Gien à côté de la carte" loading="lazy"></div>
+  <div class="geste"><div><h2>Voyager sans bouger</h2><p>« Se laisser porter » survole le pays au gré du vent. On peut aussi suivre un chemin : les peintres, les étoiles, les rues du Bonheur.</p></div><img src="images/voyage.webp" width="1700" height="1062" alt="Un voyage en montgolfière au-dessus de la carte, d’une commune à l’autre" loading="lazy"></div>
+  <div class="geste"><div><h2>Envoyer une carte postale</h2><p>Le contour de la commune devient une montgolfière. Au dos, ses fiertés s’écrivent toutes seules, et il reste la place d’un mot.</p><p>Elle s’enregistre en PDF, prête à imprimer, ou en image.</p></div><img src="images/carte-postale.webp" width="1848" height="686" alt="Le recto et le verso de la carte postale de Gien" loading="lazy"></div>
+</section>
+<section class="regle"><div class="d">
+  <h2>La règle est la même pour toutes</h2>
+  <ul>
+    <li>{{BALLON2}}Pour chaque sujet, l’outil cherche <b>le plus grand territoire où la commune se distingue</b> : pays, région, département, communes de même taille, intercommunalité.</li>
+    <li>{{BALLON3}}Il faut <b>assez d’observations</b>. Cinq naissances ne font pas une tendance.</li>
+    <li>{{BALLON4}}Les petits effectifs passent par une <b>marge de prudence de 95 %</b>.</li>
+  </ul>
+  <ul>
+    <li>{{BALLON5}}<b>Jamais de bas de classement</b>, jamais une commune nommée derrière une autre.</li>
+    <li>{{BALLON6}}<b>Pas de données blessantes</b> : délinquance, revenus et pauvreté sont écartés.</li>
+    <li>{{BALLON8}}<b>Aucun nom d’élu, aucune donnée personnelle.</b> Seules des figures de l’histoire, des arts et des sciences sont citées.</li>
+  </ul>
+</div></section>
+<section class="garder" id="garder"><div class="d">
+  <h2>L’ouvrir, la garder, la partager</h2>
+  <dl>
+    <dt>En ligne</dt><dd><p><a href="./">Ouvrir la carte</a>. Rien à installer, aucun compte.</p></dd>
+    <dt>Sans Internet</dt><dd><p>Tout tient dans un seul fichier de 6,5 Mo. L’enregistrer, puis l’ouvrir d’un double-clic.</p><p><a class="b" href="au-beau-fixe.html" download>Télécharger l’outil</a></p></dd>
+    <dt>Le lien d’une commune</dt><dd><p>Ajouter son code Insee à l’adresse. Pour Gien :</p><p><code>https://sandrineanne.github.io/au-beau-fixe/#45155</code></p></dd>
+    <dt>Sur le site de la mairie</dt><dd><p>Copier ces lignes dans une page, avec le code Insee de la commune.</p><pre id="cadre">&lt;iframe src="https://sandrineanne.github.io/au-beau-fixe/#45155" title="Ce qui rend notre commune fière" width="100%" height="700" style="border:0" loading="lazy"&gt;&lt;/iframe&gt;</pre><p><button class="lien" type="button" id="copier">Copier les lignes</button> <span id="fait" role="status"></span></p></dd>
+    <dt>Le refaire</dt><dd><p>Le code, les données et la méthode sont libres. Tout est expliqué <a href="https://github.com/SandrineAnne/au-beau-fixe">dans le dépôt</a>.</p></dd>
+  </dl>
+</div></section>
+<section class="savoir"><div class="d">
+  <h2>Bon à savoir</h2>
+  <ul>
+    <li><b>Ce n’est pas un palmarès.</b> Avec 142 sujets passés en revue, chaque commune brille quelque part : c’est le but.</li>
+    <li><b>Certains faits sont à confirmer avant de les citer</b> : films, tableaux, jumelages et lieux de naissance viennent de Wikidata, une base collaborative.</li>
+    <li><b>Les chiffres décrivent une période.</b> Le recensement s’étale sur cinq ans ; chaque fait donne son année.</li>
+    <li><b>Rien ne sort du navigateur.</b> Ni compte, ni cookie, ni mesure d’audience. Aucune intelligence artificielle ne tourne dans l’outil ; Claude a servi à le fabriquer.</li>
+    <li><b>Accessibilité : non conforme.</b> Aucun audit RGAA n’a encore été mené.</li>
+    <li>Une erreur, une idée ? <a href="https://github.com/SandrineAnne/au-beau-fixe/issues">L’écrire dans le dépôt</a>.</li>
+  </ul>
+</div></section>
+</main>
+<footer><div class="d"><p>Au beau fixe, version {{VERSION}}. Un cadeau aux communes de France, décembre 2026.</p><p>Code sous licence EUPL 1.2. Données publiques, sous la licence de leurs producteurs : <a href="https://github.com/SandrineAnne/au-beau-fixe/blob/main/SOURCES.md">toutes les sources</a>.</p></div></footer>
+<script>
+document.getElementById('f').addEventListener('submit', e => { e.preventDefault(); const v = document.getElementById('q').value.trim(); location.href = './' + (v ? '#q=' + encodeURIComponent(v) : ''); });
+document.getElementById('copier').addEventListener('click', async () => { const t = document.getElementById('cadre').textContent, f = document.getElementById('fait'); try { await navigator.clipboard.writeText(t); f.textContent = 'Copié.'; } catch { const s = getSelection(); s.selectAllChildren(document.getElementById('cadre')); f.textContent = 'Sélectionné : il reste à copier.'; } });
+</script>
+</body>
+</html>

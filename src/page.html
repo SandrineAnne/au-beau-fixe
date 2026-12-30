@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Au beau fixe</title>
+<meta name="claude:search" content="Carte de France interactive de ce qui rend chaque commune fière : chacune y est une montgolfière, colorée selon ce qui la distingue et d'autant plus haute qu'elle rayonne loin. On cherche une commune, on survole le pays en se laissant porter par le vent, on voit quelles communes partagent le même atout. On imprime aussi une carte postale pour chaque commune. Fond jaune soleil, montgolfières, petites scènes animées, preuves et sources publiques. Autres noms : carte des communes, atlas des atouts locaux, open data.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+/*POLICE*/
+/* Jaune soleil autour, terre blanche, encre indigo ; huit couleurs vives, une par thème. Une seule famille de caractères, ronde et moderne. Palette unique, de jour, choisie pour l'hiver. */
+:root{--soleil:#FFD12B;--encre:#17203F;--papier:#fff;--doux:#52597A;--filet:#E1E6F0;--or:#FFF3C4;--pan:372px}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:#C9CDD6;color:var(--encre);font:400 16px/1.45 Gabarito,"Trebuchet MS",sans-serif;overflow:hidden;color-scheme:light}
+h1,h2,h3,p,ul,ol,dl,dd{margin:0;padding:0}ul,ol{list-style:none}
+button,input,select{font:inherit;color:inherit}button{cursor:pointer}
+a{color:inherit;text-underline-offset:3px}
+:focus-visible{outline:3px solid #1E5BD8;outline-offset:2px;border-radius:6px}
+[hidden]{display:none!important}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+#monde{position:fixed;inset:0;touch-action:none;cursor:grab;user-select:none;-webkit-user-select:none}
+#monde.tire{cursor:grabbing}#monde.vise{cursor:pointer}
+#monde canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+#attente{position:fixed;inset:0;display:grid;place-content:center;justify-items:center;gap:14px;background:#C9CDD6;z-index:30;text-align:center;padding:24px;transition:opacity .6s}
+#attente b{font-size:clamp(30px,6vw,48px);line-height:1.05;font-weight:700}
+#attente progress{width:min(280px,70vw);height:10px;accent-color:var(--encre)}
+</style>
+<div id="monde"><canvas id="gl" role="img" aria-label="Carte de France : une montgolfière par commune. Tout son contenu est aussi accessible par la recherche et les listes du panneau."></canvas><canvas id="dessus" aria-hidden="true"></canvas></div>
+<div id="attente"><b>Au beau fixe</b><span id="attente-txt">Un cadeau pour les 34 868 communes de France</span><progress id="jauge" max="100" value="8" aria-label="Chargement"></progress></div>
+
+<style>
+#pan{position:fixed;z-index:10;inset:0 auto 0 0;width:var(--pan);background:var(--papier);display:flex;flex-direction:column;-webkit-mask:radial-gradient(9px at 100% 9px,#0000 98%,#000) 0 0/100% 18px;mask:radial-gradient(9px at 100% 9px,#0000 98%,#000) 0 0/100% 18px}
+#corps{overflow-y:auto;flex:1;padding:12px 30px 28px 22px;scrollbar-width:thin;overscroll-behavior:contain}
+#tete{display:grid;grid-template-columns:1fr auto;column-gap:10px;padding:20px 30px 0 22px}#pan h1{font-size:44px;line-height:.98;font-weight:700;letter-spacing:-.02em;align-self:center}#tete .intro{grid-column:1/-1}#logo svg{display:block;animation:flotte 5s ease-in-out infinite}@keyframes flotte{50%{transform:translateY(-6px) rotate(3deg)}}
+body.fiche #tete{display:none}
+#pan h2{font-size:32px;line-height:1.04;font-weight:700}
+#pan h3{font-size:17px;font-weight:700;margin:24px 0 8px}
+.intro{margin-top:10px;color:var(--doux);max-width:34ch;font-size:17px;line-height:1.35}.regle{color:var(--doux);font-size:15px;margin-top:2px}.pied{margin-top:18px;padding-top:12px;border-top:1.5px solid var(--filet);font-size:13px;color:var(--doux)}
+#cherche{position:relative;padding:16px 30px 12px 22px}#loupe{position:absolute;left:38px;top:33px;pointer-events:none}body.fiche #loupe{top:30px}
+#q{width:100%;height:56px;border:2.5px solid var(--encre);border-radius:16px;padding:0 14px 0 48px;background:#fff;font-size:18px;font-weight:500}#q:focus{outline:4px solid var(--soleil);outline-offset:0;border-radius:16px}body.fiche #q{height:48px;font-size:16px}body.fiche #cherche{padding-top:16px}
+#q::placeholder{color:#5C6485;font-weight:400}body.fiche #res{top:70px}
+#res{position:absolute;left:22px;right:30px;top:78px;background:#fff;border:2px solid var(--encre);border-radius:12px;z-index:5;max-height:320px;overflow:auto}
+#res[hidden]{display:none}
+#res li{padding:9px 14px;cursor:pointer;display:flex;justify-content:space-between;gap:10px}#res li span{color:var(--doux);white-space:nowrap}
+#res li[aria-selected=true],#res li:hover{background:var(--or)}
+.grand{display:flex;align-items:center;gap:12px;width:100%;min-height:58px;border:0;border-radius:14px;background:var(--encre);color:#fff;padding:10px 16px;text-align:left;font-weight:600;font-size:18px;margin-top:6px;transition:transform .15s,background .15s}
+.tuiles{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px}.tuile{border:0;border-radius:14px;background:var(--soleil);color:var(--encre);padding:12px 14px 13px;text-align:left;font-weight:600;font-size:17px;line-height:1.15;transition:transform .15s,background .15s}.tuile svg{display:block;margin-bottom:8px}.tuile small{display:block;font-weight:400;font-size:14px;color:#4A4326;margin-top:3px;line-height:1.2}.tuile:hover{background:#FFC91A;transform:translateY(-1px)}
+.grand small{display:block;font-weight:400;font-size:14px;color:#C9D3E8}
+.grand svg{flex:none}
+.grand.clair{background:var(--soleil);color:var(--encre);margin-top:8px}.grand.clair small{color:#4A4326}
+.grand:hover{transform:translateY(-1px)}
+.chemins{display:flex;flex-wrap:wrap;gap:6px}
+.puce{border:1.5px solid var(--encre);background:#fff;border-radius:999px;min-height:38px;padding:4px 13px;font-size:15px}
+.puce:hover{background:var(--or)}
+.themes li{display:flex}
+.themes button{flex:1;display:flex;align-items:center;gap:11px;background:none;border:0;text-align:left;padding:5px 4px;border-radius:10px;min-height:46px}
+.themes button:hover{background:var(--or)}
+.themes b{display:block;font-weight:600;line-height:1.15}.themes small{color:var(--doux);font-size:14px;line-height:1.2;display:block}
+.themes button[aria-pressed=false]{opacity:.42}
+.themes svg{flex:none}
+.taille{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));align-items:end;text-align:center;font-size:13px;margin:0 -4px;line-height:1.15;color:var(--doux);gap:4px}
+.taille svg{display:block;margin:0 auto}.taille i{display:block}
+details{border-top:1.5px solid var(--filet);padding:11px 0}details:first-of-type{margin-top:22px}
+summary{font-weight:600;cursor:pointer;min-height:26px}
+details p,details li{font-size:15px;color:#3A4263;margin-top:8px}details ul{padding-left:1.1em;list-style:disc}details li{margin-top:5px}
+.lumiere{margin-top:16px;padding:10px 14px;background:var(--or);border-radius:12px;font-size:15px}
+.retour{border:0;background:none;padding:8px 8px 8px 0;font-weight:600;min-height:40px;margin-bottom:4px}
+.ou{color:var(--doux);margin-top:5px}
+.une{margin:16px -4px 0;padding:18px 16px 16px;border-radius:18px;color:#fff}
+.une .t{font-size:25px;line-height:1.08;font-weight:700;display:block}
+.une .f{display:block;margin-top:9px;font-size:18px;line-height:1.28}
+.une .r{display:block;margin-top:10px;font-weight:600}
+.scene{display:block;width:100%;height:150px;margin:0 0 6px}
+.actions{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.preuve{font-size:14px;color:var(--doux);margin-top:10px}
+.micro{border-left:0;background:var(--or);border-radius:14px;padding:12px 14px;margin-top:12px}
+.micro p{font-size:17px;line-height:1.35}
+.autres li button,.liste li button{width:100%;text-align:left;border:0;background:none;padding:8px 4px;border-radius:10px;display:flex;gap:10px;align-items:center;min-height:44px}
+.autres li button:hover,.liste li button:hover{background:var(--or)}
+.autres small,.liste small{color:var(--doux);font-size:14px;display:block;line-height:1.25}
+.autres b,.liste b{font-weight:600;line-height:1.2;display:block}
+.liste svg,.autres svg{flex:none}
+.plus{border:0;padding:0;margin:4px 0 0}.plus summary{font-size:15px;font-weight:600;padding:8px 2px}
+.tresors{display:grid;gap:10px;margin-top:10px}
+.tresors li{display:flex;gap:12px;background:#FFF8DF;border-radius:16px;padding:12px 14px 12px 8px;align-items:flex-start}
+.tresors canvas{flex:none;width:100px;height:104px}
+.tresors b{display:block;font-size:18px;line-height:1.15;font-weight:700;color:#6B4500}
+.tresors p{font-size:16px;line-height:1.32;margin-top:4px}
+.tresors details{border:0;padding:0;margin:6px 0 8px}.tresors summary{font-size:14px;font-weight:500;padding:3px 0;min-height:24px}.tresors details p{font-size:14px;color:var(--doux)}
+.liste details{border:0;padding:0;margin:0}
+.liste summary{list-style:none;display:flex;gap:10px;padding:8px 4px;border-radius:10px;font-weight:400}.liste summary::-webkit-details-marker{display:none}.liste summary:hover{background:var(--or)}
+.liste details>div{padding:0 4px 10px 40px;font-size:14px;color:var(--doux)}
+#repli{display:none}
+@media(max-width:760px){
+ #pan{inset:auto 0 0 0;width:auto;height:min(58vh,520px);-webkit-mask:radial-gradient(9px at 9px 0,#0000 98%,#000) 0 0/18px 100%;mask:radial-gradient(9px at 9px 0,#0000 98%,#000) 0 0/18px 100%;transition:transform .35s cubic-bezier(.3,1.2,.4,1)}
+ #pan.bas{transform:translateY(calc(100% - 126px))}
+ #repli{display:block;position:absolute;right:16px;top:20px;border:0;background:var(--or);border-radius:999px;min-height:40px;padding:0 14px;z-index:6;font-weight:600}
+ #tete{padding:20px 118px 0 18px}#tete .intro{font-size:15px;margin-top:4px}#logo{display:none}#cherche{padding:12px 18px 0}#loupe{left:34px;top:29px}#q{height:50px}body.fiche #cherche{padding:20px 118px 0 18px}body.fiche #loupe{left:34px;top:33px}#res{right:18px;top:66px;left:18px;max-height:34vh}
+ #corps{padding:14px 18px 24px}#pan h1{font-size:32px}}
+body.vol #pan{visibility:hidden}
+</style>
+<aside id="pan" aria-label="Panneau de la carte">
+  <button id="repli" type="button" aria-expanded="true">Réduire</button>
+  <header id="tete"><h1>Au beau fixe</h1><span id="logo" aria-hidden="true"></span><p class="intro">Un cadeau pour les 34 868 communes de France : à chacune, ce qui la rend fière.</p></header>
+  <div id="cherche"><label class="vh" for="q">Chercher une commune</label><svg id="loupe" width="22" height="22" viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><circle cx="9.5" cy="9.5" r="6.5"/><path d="M14.500 14.500L20 20"/></svg><input id="q" type="search" placeholder="Quelle commune ?" autocomplete="off" role="combobox" aria-expanded="false" aria-controls="res" aria-autocomplete="list"><ul id="res" role="listbox" aria-label="Communes trouvées" hidden></ul></div>
+  <div id="corps"></div>
+</aside>
+
+<style>
+#outils{position:fixed;z-index:9;right:16px;top:16px;display:flex;flex-direction:column;gap:12px}
+#outils div{display:flex;flex-direction:column;background:#fff;border-radius:16px;box-shadow:0 3px 0 rgba(23,32,63,.2)}
+#outils button{position:relative;width:46px;height:46px;border-radius:16px;border:0;background:none;display:grid;place-items:center}#outils button:hover{background:var(--or)}#outils button[aria-pressed=true]{background:var(--encre);color:#fff}
+@media(hover:hover){#outils button::after{content:attr(aria-label);position:absolute;right:calc(100% + 10px);top:50%;transform:translate(6px,-50%);background:var(--encre);color:#fff;border-radius:9px;padding:6px 11px;font-size:14px;white-space:nowrap;opacity:0;pointer-events:none;transition:opacity .12s,transform .12s}#outils button:hover::after,#outils button:focus-visible::after{opacity:1;transform:translate(0,-50%)}}
+#vol{position:fixed;z-index:11;left:50%;bottom:22px;transform:translateX(-50%);width:min(600px,calc(100vw - 24px));background:#fff;border-radius:22px;padding:16px 20px 14px;box-shadow:0 5px 0 rgba(23,32,63,.22)}
+#vol[hidden],#aide[hidden],#bulle[hidden]{display:none}
+#vol .lien{font-size:15px;color:var(--doux)}
+#vol h2{font-size:28px;line-height:1.05;font-weight:700;margin-top:2px}
+#vol h2 span{font-weight:400;font-size:17px;color:var(--doux)}
+#vol .t{font-weight:700;font-size:19px;margin-top:7px;line-height:1.15}#vol .f{margin-top:3px;font-size:17px;line-height:1.3}
+#vol .r{color:var(--doux);margin-top:3px;font-size:15px}
+#vol .actions{justify-content:space-between}
+#carnet{display:flex;gap:2px;margin-top:10px;border-top:1.5px solid var(--filet);padding-top:8px;min-height:46px;overflow-x:auto;scrollbar-width:none}
+#carnet button{border:0;background:none;padding:2px;flex:none;border-radius:8px}
+#temps{position:absolute;left:22px;right:22px;top:0;height:5px;border-radius:0 0 5px 5px;overflow:hidden}#temps i{display:block;height:100%;width:0;background:var(--soleil)}
+#aide{position:fixed;z-index:20;inset:0;background:rgba(23,32,63,.45);display:grid;place-items:center;padding:16px}
+#aide div{background:#fff;border-radius:24px;padding:26px 26px 22px;width:min(460px,100%);max-height:92vh;overflow:auto}
+#aide h2{font-size:30px;line-height:1.05}#aide li{display:grid;grid-template-columns:44px 1fr;gap:12px;margin-top:16px;align-items:center}
+#toast{position:fixed;z-index:60;left:50%;bottom:26px;transform:translate(-50%,90px);background:var(--encre);color:#fff;border-radius:999px;padding:11px 20px;transition:transform .3s;pointer-events:none;max-width:92vw}
+#toast.on{transform:translate(-50%,0)}
+@media(max-width:760px){#outils{flex-direction:row;top:10px;right:10px;left:10px;justify-content:space-between;gap:4px}#outils div{flex-direction:row}#outils button{width:42px;height:44px}#vol{bottom:12px;padding:14px 16px 12px}#vol h2{font-size:24px}}
+</style>
+<div id="outils" role="group" aria-label="Outils de la carte">
+  <div><button id="plus" type="button" aria-label="Rapprocher"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M10 3v14M3 10h14"/></svg></button>
+  <button id="moins" type="button" aria-label="Éloigner"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M3 10h14"/></svg></button>
+  </div><div><button id="pays" type="button" aria-label="Voir tout le pays"><svg width="22" height="22" viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"><path d="M11 2l8 4.5v9L11 20l-8-4.5v-9z"/></svg></button>
+  <button id="incline" type="button" aria-label="Coucher la carte en paysage" aria-pressed="false"><svg width="22" height="22" viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"><path d="M1.5 18h19L16 9H6z"/><path d="M11 5V1.5M8.500 3.500h5"/></svg></button>
+  </div><div><button id="aube" type="button" aria-label="Rejouer le lever du jour"><svg width="22" height="22" viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M5 15a6 6 0 0112 0M1.5 19h19M11 2v3.500M3.200 6.200l2.300 2.300M18.800 6.200l-2.300 2.300"/></svg></button>
+  <button id="son" type="button" aria-label="Activer le son" aria-pressed="false"><svg width="22" height="22" viewBox="0 0 22 22" fill="currentColor"><path d="M3 8h4l5-4.5v15L7 14H3z"/><path d="M15 7.500a5 5 0 010 7M17.500 4.800a9 9 0 010 12.4" fill="none" stroke="currentColor" stroke-width="2.200" stroke-linecap="round"/></svg></button>
+  <button id="aidebt" type="button" aria-label="Prise en main"><b style="font-size:22px">?</b></button></div>
+</div>
+<section id="vol" hidden aria-label="Voyage en cours"></section>
+<div id="annonce" class="vh" aria-live="polite"></div>
+<div id="toast" role="status"></div>
+<div id="aide" hidden role="dialog" aria-modal="true" aria-labelledby="aide-t"><div>
+  <h2 id="aide-t">Voyager sans bouger</h2>
+  <ol id="aide-l"></ol>
+  <button class="grand" id="aide-ok" type="button" style="justify-content:center">Commencer</button>
+</div></div>
+<style>
+dialog{border:0;padding:0;color:var(--encre);background:#fff}dialog::backdrop{background:rgba(23,32,63,.55)}
+#papier h2{font-size:clamp(24px,3vw,34px);line-height:1.05;font-weight:700}
+.fort{background:var(--encre);color:#fff;border-color:var(--encre)}.fort:hover{background:#352c78}
+#papier{border-radius:22px;width:max-content;max-width:calc(100vw - 16px);max-height:calc(100dvh - 12px);overflow:auto;padding:18px 24px 18px}
+#pa-v{--l:min(calc(100vw - 64px),calc((100dvh - 206px)*1.4097));width:var(--l);height:calc(var(--l)/1.4097);margin:12px auto 16px;position:relative;perspective:2400px;cursor:pointer;border:0;padding:0;background:none;display:block}#pa-v canvas{position:absolute;inset:0;width:100%;height:100%;display:block;border-radius:8px;box-shadow:0 0 0 1px var(--filet),0 6px 0 rgba(23,32,63,.16);backface-visibility:hidden;-webkit-backface-visibility:hidden;transition:transform .7s cubic-bezier(.5,.05,.2,1)}#pa-v canvas:nth-child(2){transform:rotateY(180deg)}#pa-v.dos canvas:nth-child(1){transform:rotateY(-180deg)}#pa-v.dos canvas:nth-child(2){transform:none}@media(prefers-reduced-motion:reduce){#pa-v canvas{transition:none}}#pa-b{width:min(calc(100vw - 64px),calc((100dvh - 206px)*1.4097));margin:0 auto}#pa-l{display:flex;gap:6px 14px;align-items:center;justify-content:space-between;width:min(calc(100vw - 64px),calc((100dvh - 206px)*1.4097));margin:0 auto}
+#papier p{font-size:14px;color:var(--doux);margin:8px auto 0;width:min(calc(100vw - 64px),calc((100dvh - 206px)*1.4097))}
+.deux{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:12px 0 4px}.deux.seul{grid-template-columns:1fr}.mini{display:flex;align-items:center;gap:9px;min-height:48px;padding:6px 12px;border-radius:12px;background:#FFD12B;color:#17203F;font:600 16px Gabarito,sans-serif;text-align:left;border:0;cursor:pointer}.mini:hover{background:#FFC400}
+</style>
+<dialog id="papier" aria-labelledby="pa-t">
+  <div id="pa-l"><h2 id="pa-t"></h2><button class="puce" id="pa-x" type="button">Fermer</button></div><button id="pa-v" type="button" aria-label="Retourner la carte"></button>
+  <div class="chemins" id="pa-b"><button class="puce fort" id="pa-r" type="button">Voir le verso</button><button class="puce" id="pa-1" type="button">Carte postale, PDF</button><button class="puce" id="pa-4" type="button">Planche de 4, PDF</button><button class="puce" id="pa-i" type="button">Image du recto</button><button class="puce" id="pa-m" type="button">Copier un petit mot</button></div>
+  <p>Un clic sur la carte la retourne. Impression A4 : papier épais, recto verso sur le bord court, puis couper sur les repères.</p>
+</dialog>
+<!--SCRIPTS-->
+</body>
+</html>

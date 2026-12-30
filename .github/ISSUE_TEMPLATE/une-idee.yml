@@ -1,0 +1,10 @@
+name: Une idée de trésor
+description: Une donnée publique à laquelle personne n'a pensé
+body:
+  - type: textarea
+    id: idee
+    attributes: { label: "Quelle fierté pourrait-on montrer ?", description: "Que du positif, et vérifiable pour toutes les communes de France." }
+    validations: { required: true }
+  - type: input
+    id: source
+    attributes: { label: "Où trouver la donnée ?" }

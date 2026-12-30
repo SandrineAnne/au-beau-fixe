@@ -1,0 +1,8 @@
+# Les fichiers téléchargés (près de 10 Go) et le site assemblé ne sont pas dans le dépôt
+brut/
+site/
+__pycache__/
+donnees/communes.gpkg
+donnees/plan.geojson
+donnees/bpe.parquet
+donnees/festivals.parquet
