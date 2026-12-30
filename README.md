@@ -97,7 +97,7 @@ python3 tests/essais.py
 | Dossier | Ce qu'il contient |
 |---|---|
 | [`src/`](src) | L'outil : la carte, les petites scènes, les phrases, la carte postale |
-| [`page/`](page) | La page de présentation |
+| [`page/`](page) | La page de présentation, avec son ouverture animée |
 | [`donnees/`](donnees) | Les tables déjà calculées, pour repartir sans rien télécharger |
 | [`methode/`](methode/LISEZ-MOI.md) | Les programmes, étape par étape, et comment ajouter un sujet |
 | [`tests/`](tests) | Les essais, passés avant chaque mise en ligne |

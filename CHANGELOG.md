@@ -1,5 +1,8 @@
 # Au beau fixe
 
+## 1.0.1, 30 décembre 2026
+- La page de présentation s'ouvre comme l'outil : le jour se lève, et la France se couvre de montgolfières. Quelques communes prennent ensuite la parole.
+
 ## 1.0.0, 30 décembre 2026
 - Première version. 34 868 communes, 142 sujets, neuf façons de briller.
 - Les trésors : rivières de Mars, rues du Bonheur, cloches, météorites, films, tableaux, nuits étoilées, méridiens.

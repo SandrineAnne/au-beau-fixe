@@ -27,5 +27,9 @@ with sync_playwright() as p:
     for l in (1280, 390):
         pg = ouvre(b, URL + 'decouvrir.html', viewport={'width': l, 'height': 800}); verifie(f'page de présentation, {l} px : rien ne dépasse', pg.evaluate('document.documentElement.scrollWidth <= innerWidth'))
         manque = pg.evaluate("Promise.all([...document.images].map(i=>fetch(i.src).then(r=>r.ok?'':i.src))).then(l=>l.filter(Boolean))"); verifie(f'page de présentation, {l} px : toutes les images sont là', not manque, manque); pg.close()
+    for l, h in ((1280, 760), (390, 780)):
+        pg = ouvre(b, URL + 'decouvrir.html', viewport={'width': l, 'height': h}); coin = "(()=>{const c=document.getElementById('ciel'),d=c.getContext('2d').getImageData(3,3,1,1).data;return [d[0],d[1],d[2]].join()})()"
+        pg.wait_for_function(f"{coin} === '200,205,215'", timeout=20000); pg.wait_for_function(f"{coin} === '255,209,42'", timeout=30000); verifie(f'ouverture, {l} px : le jour se lève sur toute la page', not pg.erreurs, pg.erreurs)
+        verifie(f'ouverture, {l} px : rien ne sort du navigateur', not pg.dehors, pg.dehors[:3]); pg.close()
     pg = ouvre(b, URL + 'decouvrir.html'); pg.fill('#q', 'Tigy'); pg.click('form .b'); pg.wait_for_function('window.CARTE', timeout=120000); pg.wait_for_selector('[data-postale]', timeout=60000); verifie('la recherche de la présentation mène à la commune', 'Tigy' in pg.inner_text('#corps')); b.close()
 srv.shutdown(); print('\nTout va bien.' if not echecs else f'\n{len(echecs)} échec(s) : ' + ', '.join(echecs)); sys.exit(bool(echecs))

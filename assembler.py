@@ -26,7 +26,7 @@ shutil.rmtree(S, ignore_errors=True); S.mkdir()
 (S / 'au-beau-fixe.html').write_text(page.replace('<!--SCRIPTS-->', avant + balise(donnees) + moteur), encoding='utf-8')
 import json
 ballons = json.loads(lire('page/ballons.json'))
-d = lire('page/decouvrir.html').replace('/*POLICE*/', FACE % 'swap').replace('{{VERSION}}', version)
+d = lire('page/decouvrir.html').replace('/*POLICE*/', FACE % 'swap').replace('{{VERSION}}', version).replace('{{PAYS}}', lire('page/pays.txt').strip())
 for k, b in enumerate(ballons): d = d.replace('{{BALLON%d}}' % k, b)
 assert '{{' not in d, 'une case de la page de présentation est restée vide'
 (S / 'decouvrir.html').write_text(d, encoding='utf-8')

@@ -9,6 +9,8 @@
 <meta property="og:title" content="Au beau fixe : 34 868 communes, chacune a de quoi être fière">
 <meta property="og:description" content="Cherchez la vôtre. La carte de France des bonnes nouvelles, tirées des données publiques.">
 <meta property="og:image" content="https://sandrineanne.github.io/au-beau-fixe/images/partage.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
+<link rel="preload" as="image" href="images/pays-nuit.webp"><link rel="preload" as="image" href="images/pays-jour.webp"><link rel="preload" as="image" href="images/ballons.webp">
+<script>matchMedia('(prefers-reduced-motion: reduce)').matches||document.documentElement.classList.add('anime')</script>
 <style>
 /*POLICE*/
 :root{--soleil:#FFD12B;--encre:#17203F;--doux:#52597A;--papier:#fff;--ciel:#DCE9FB;--creme:#FFF6DA}
@@ -17,14 +19,16 @@ body{font:400 19px/1.5 Gabarito,system-ui,sans-serif;color:var(--encre);backgrou
 a{color:inherit;text-underline-offset:.18em;text-decoration-thickness:1.5px}a:focus-visible,button:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid #2547B8;outline-offset:3px;border-radius:8px}
 h1,h2,h3{line-height:1.05;font-weight:700;letter-spacing:-.01em;text-wrap:balance}h2{font-size:clamp(34px,5vw,58px)}h3{font-size:25px;line-height:1.15}
 .d{width:min(1160px,100% - 40px);margin-inline:auto}p{max-width:62ch}.saut{position:absolute;left:-999px}.saut:focus{left:12px;top:12px;background:#fff;padding:10px 14px;z-index:9;border-radius:10px}
-/* ouverture : le ciel, la recherche, et la vraie carte en dessous */
-.haut{background:var(--soleil);position:relative;overflow:hidden;padding:clamp(40px,7vw,92px) 0 0}
-.haut .d{position:relative;z-index:2}.haut h1{font-size:clamp(64px,12.4vw,168px);line-height:.9;letter-spacing:-.03em}
-.haut .dit{font-size:clamp(22px,2.7vw,32px);line-height:1.25;margin:22px 0 30px;max-width:26em;font-weight:500}
+/* l'ouverture : le jour se lève et la France se couvre de montgolfières */
+.haut{position:relative;height:100vh;height:100svh;min-height:600px;overflow:hidden;background:var(--soleil)}.anime .haut{background:#C8CDD7}
+.haut canvas{position:absolute;inset:0;width:100%;height:100%;display:block}.haut .texte{position:absolute;z-index:3;left:max(20px,calc((100vw - 1240px)/2));top:50%;transform:translateY(-50%);width:min(500px,38vw)}
+.haut h1{font-size:clamp(56px,7.6vw,124px);line-height:.88;letter-spacing:-.03em}.haut .dit{font-size:clamp(20px,1.75vw,27px);line-height:1.28;margin:24px 0 28px;font-weight:500;text-wrap:pretty}
+.surcarte{position:absolute;z-index:2;display:block;border-radius:40px}
+.etiq{position:absolute;z-index:4;left:0;top:0;max-width:250px;background:#fff;border-radius:14px;padding:10px 15px 11px;font-size:17px;line-height:1.25;text-decoration:none;box-shadow:0 5px 0 rgba(23,32,63,.16);opacity:0;visibility:hidden;transition:opacity .3s,visibility .3s}.etiq.la{opacity:1;visibility:visible}.etiq b{display:block;font-size:19px}.etiq::after{content:"";position:absolute;left:var(--p,50%);bottom:-9px;margin-left:-9px;border:solid transparent;border-width:10px 9px 0;border-top-color:#fff}
+.revoir{position:absolute;z-index:3;left:max(20px,calc((100vw - 1240px)/2));bottom:20px;width:52px;height:52px;border:0;border-radius:16px;background:#fff;color:var(--encre);cursor:pointer;display:grid;place-items:center;box-shadow:0 4px 0 rgba(23,32,63,.16)}.revoir:hover{background:var(--creme)}
 form{display:flex;gap:10px;max-width:640px;background:#fff;border:3px solid var(--encre);border-radius:20px;padding:7px}form input{flex:1;min-width:0;border:0;background:none;font:500 22px Gabarito,sans-serif;color:inherit;padding:10px 14px}form input::placeholder{color:#5E6582}
 .b{display:inline-block;border:0;border-radius:13px;background:var(--encre);color:#fff;font:600 19px/1.1 Gabarito,sans-serif;padding:15px 22px;text-decoration:none;cursor:pointer}.b:hover{background:#2547B8}
-.haut .ou{margin-top:14px;font-size:17px}.vue{display:block;margin:clamp(30px,5vw,60px) auto 0;border-radius:18px 18px 0 0;overflow:hidden;box-shadow:0 0 0 3px var(--encre);background:#fff}.vue img{display:block;width:100%;height:auto}
-.vol{position:absolute;z-index:1}.vol svg{width:100%;height:auto;display:block;animation:flotte 9s ease-in-out infinite alternate}@keyframes flotte{from{transform:translateY(-10px) rotate(-2deg)}to{transform:translateY(12px) rotate(2.5deg)}}@media(prefers-reduced-motion:reduce){.vol svg{animation:none}}
+.haut .ou{margin-top:16px;font-size:18px}.haut .ou a{font-weight:600}
 /* trésors : les fenêtres de l'outil, posées sur une même ligne d'horizon */
 .tresors{background:var(--creme);padding:clamp(64px,9vw,120px) 0}.tresors>.d>p{margin:16px 0 44px}
 .rang{display:grid;grid-template-columns:repeat(4,1fr);gap:46px 26px}.rang figure{display:flex;flex-direction:column;gap:14px}.rang img{width:100%;max-width:230px;height:auto}.rang b{display:block;font-size:21px;line-height:1.15;margin-bottom:5px}.rang figcaption{font-size:17px;line-height:1.38;color:#3B4366}.rang a{color:var(--encre)}
@@ -38,22 +42,25 @@ code,pre{font:15px/1.5 ui-monospace,Menlo,Consolas,monospace}pre{background:#EEF
 .lien{background:none;border:2px solid var(--encre);border-radius:999px;font:600 17px Gabarito,sans-serif;color:inherit;padding:9px 18px;cursor:pointer}.lien:hover{background:var(--creme)}
 .savoir{background:var(--ciel);padding:clamp(56px,8vw,100px) 0}.savoir ul{margin:26px 0 0;padding-left:1.1em;display:grid;gap:12px;max-width:70ch}
 footer{background:var(--soleil);padding:44px 0 52px;font-size:17px}footer p+p{margin-top:8px}
-@media(max-width:940px){.rang{grid-template-columns:repeat(2,1fr)}.geste,.geste:nth-of-type(even),.regle .d{grid-template-columns:1fr}.geste:nth-of-type(even)>div{order:0}.vol.loin{display:none}}
-@media(max-width:560px){body{font-size:18px}.rang{gap:34px 18px}.garder dl{grid-template-columns:1fr}.garder dd{border:0;padding-top:0}.garder dt{padding-bottom:10px}form{flex-wrap:wrap}form .b{width:100%}.vol{display:none}}
+@media(max-width:820px),(max-aspect-ratio:1/1){.haut .texte{left:20px;right:20px;top:26px;transform:none;width:auto;max-width:620px}.haut h1{font-size:clamp(54px,15.5vw,110px)}.haut .dit{font-size:20px;margin:12px 0 16px}.haut .ou{margin-top:10px}.haut form .b{width:auto}.etiq{max-width:210px;font-size:16px}.revoir{left:20px;bottom:16px}}
+@media(max-width:940px){.rang{grid-template-columns:repeat(2,1fr)}.geste,.geste:nth-of-type(even),.regle .d{grid-template-columns:1fr}.geste:nth-of-type(even)>div{order:0}}
+@media(max-width:560px){body{font-size:18px}.rang{gap:34px 18px}.garder dl{grid-template-columns:1fr}.garder dd{border:0;padding-top:0}.garder dt{padding-bottom:10px}form .b{padding:13px 16px}form input{font-size:19px;padding:10px 8px}}
 </style>
 </head>
 <body>
 <a class="saut" href="#suite">Aller au contenu</a>
-<header class="haut">
-  <div class="vol" style="right:7%;top:70px;width:clamp(120px,17vw,250px)" aria-hidden="true">{{BALLON0}}</div>
-  <div class="vol loin" style="right:3%;top:350px;width:92px" aria-hidden="true">{{BALLON8}}</div>
-  <div class="d">
+<header class="haut" id="haut">
+  <canvas id="ciel" role="img" aria-label="Le jour se lève sur la France : l’Hexagone, la Corse et l’outre-mer se couvrent de montgolfières, une par commune"></canvas>
+  <a class="surcarte" id="surcarte" href="./" aria-label="Ouvrir la carte de France"></a>
+  <div class="texte">
     <h1>Au beau fixe</h1>
-    <p class="dit">34 868 communes en France. Chacune a de quoi être fière, et les données publiques le prouvent.</p>
-    <form action="./" id="f"><label class="saut" for="q" style="position:absolute">Nom de la commune</label><input id="q" type="search" placeholder="Quelle commune ?" autocomplete="off" spellcheck="false" aria-label="Nom de la commune"><button class="b" type="submit">Chercher</button></form>
+    <p class="dit">34 868 communes en France. Chacune a de quoi être fière.</p>
+    <form action="./" id="f"><input id="q" type="search" placeholder="Quelle commune ?" autocomplete="off" spellcheck="false" aria-label="Nom de la commune"><button class="b" type="submit">Chercher</button></form>
     <p class="ou"><a href="./">Ouvrir la carte de France</a></p>
-    <a class="vue" href="./"><img src="images/accueil.webp" width="1700" height="1062" alt="La carte de France couverte de montgolfières, une par commune, avec la Corse et l’outre-mer"></a>
   </div>
+  <a class="etiq" id="etiq" href="./"></a>
+  <button class="revoir" id="revoir" type="button" aria-label="Revoir le lever du jour" title="Revoir le lever du jour"><svg width="30" height="30" viewBox="0 0 34 34" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M3 27h28M9 27a8 8 0 0116 0M17 6v6M6 13l4 4M28 13l-4 4"/></svg></button>
+  <noscript><img src="images/accueil.webp" alt="La carte de France couverte de montgolfières" style="position:absolute;right:0;bottom:0;width:60%"></noscript>
 </header>
 <main id="suite">
 <section class="tresors"><div class="d">
@@ -112,6 +119,31 @@ footer{background:var(--soleil);padding:44px 0 52px;font-size:17px}footer p+p{ma
 </main>
 <footer><div class="d"><p>Au beau fixe, version {{VERSION}}. Un cadeau aux communes de France, décembre 2026.</p><p>Code sous licence EUPL 1.2. Données publiques, sous la licence de leurs producteurs : <a href="https://github.com/SandrineAnne/au-beau-fixe/blob/main/SOURCES.md">toutes les sources</a>.</p></div></footer>
 <script>
+/* L'ouverture. Même formule que dans l'outil : le jour passe d'est en ouest et chaque commune lâche sa montgolfière. */
+(async () => {
+  const $ = i => document.getElementById(i), haut = $('haut'), cv = $('ciel'), g = cv.getContext('2d'), calme = matchMedia('(prefers-reduced-motion: reduce)').matches, borne = v => Math.max(0, Math.min(1, v)), JAUNE = '#FFD12A', GRIS = '#C8CDD7';
+  const brut = atob('{{PAYS}}'), v = (i, k) => brut.charCodeAt(i * 5 + k), P = Array.from({ length: brut.length / 5 }, (_, i) => { const m = v(i, 4); return { x: (v(i, 0) + v(i, 1) * 256) / 56 - 8, y: (v(i, 2) + v(i, 3) * 256) / 44 - 8, t: m % 9, g: m > 8, h: Math.abs(Math.sin(i * 12.9898) * 43758.5453) % 1 }; }).sort((a, b) => a.g - b.g || a.y - b.y);
+  const image = n => new Promise((oui, non) => { const i = new Image(); i.onload = () => oui(i); i.onerror = non; i.src = 'images/' + n; });
+  const FAITS = [['45155', 602.2, 546.8, 'Gien', 'Un nom d’ici a été donné à un astéroïde'], ['52113', 769.4, 543.3, 'Chassigny', 'Une météorite y est tombée en 1815'], ['29218', 166.8, 494.3, 'Pont-Croix', 'On y a tourné « Le Cheval d’orgueil »'], ['81139', 565.7, 911.3, 'Lautrec', 'La nuit, les étoiles sont de retour'], ['18252', 580, 655.4, 'Sidiailles', 'Sa cloche date de 1239'], ['92024', 581.2, 437.7, 'Clichy', 'Van Gogh l’a peinte']];
+  /* la carte occupe la droite sur grand écran, le bas sur téléphone ; X0…Y1 : ce qu'il faut garder de l'image */
+  const X0 = 14, X1 = 1066, Y0 = 232, Y1 = 1122; let L, H, d, s, ox, oy, fait, fg, pose = 0, a = calme ? 1.2 : 0, t0 = 0, nuit, jourI, bal, n = -1, minuteur = 0;
+  function mesure() { L = haut.clientWidth; H = haut.clientHeight; d = Math.min(2, devicePixelRatio || 1); cv.width = L * d; cv.height = H * d; const T = document.querySelector('.haut .texte').getBoundingClientRect(), h0 = haut.getBoundingClientRect(), large = L > 820 && L > H, gx = large ? T.right - h0.left + 10 : 6, gy = large ? 14 : T.bottom - h0.top + 6, w = L - gx - (large ? 26 : 6), h = H - gy - 14; s = Math.min(w / (X1 - X0), h / (Y1 - Y0)); ox = gx + (w - (X1 - X0) * s) / 2 - X0 * s; oy = gy + (h - (Y1 - Y0) * s) / 2 - Y0 * s; Object.assign($('surcarte').style, { left: ox + X0 * s + 'px', top: oy + Y0 * s + 'px', width: (X1 - X0) * s + 'px', height: (Y1 - Y0) * s + 'px' }); fait = document.createElement('canvas'); fait.width = cv.width; fait.height = cv.height; fg = fait.getContext('2d'); fg.scale(d, d); P.forEach(b => b.ok = 0); }
+  const f0 = x => 1 - borne(x / L), eclot = (b, q) => borne((q * 1.3 - .1 - f0(ox + b.x * s) - b.h * .12) * 6), jour = (x, q) => { const u = borne((q * 1.3 - .1 - f0(x) + .02) / .12); return u * u * (3 - 2 * u); };
+  function ballon(c, b, e) { const k = Math.max(s, .5), el = e >= 1 ? 1 : 1 - Math.pow(2, -9 * e) * Math.cos(e * 10.5), r = (b.g ? 9.2 : 2.25) * k * el * (1 + (1 - e) * (b.g ? 1.5 : .9)), x = ox + b.x * s, y = oy + b.y * s - (b.g ? (1 - e) * 14 * k : 0); if (r < .15) return; if (b.g) { const w = r * 120 / 46; c.drawImage(bal, b.t * 120, 0, 120, 118, x - w / 2, y - w * 62 / 120, w, w * 118 / 120); } else { const w = r * 42 / 18; c.drawImage(bal, b.t * 120 + 39, 119, 42, 41, x - w / 2, y - w / 2, w, w); } }
+  function peint(q) { g.setTransform(d, 0, 0, d, 0, 0); const kx = nuit.naturalWidth / 1080, carte = (i, x, w) => { const u = Math.max(x, ox), z = Math.min(x + w, ox + 1080 * s); if (z > u) g.drawImage(i, (u - ox) / s * kx, 0, (z - u) / s * kx, i.naturalHeight, u, oy, z - u, 1350 * s); };
+    if (q >= 1.12) { g.fillStyle = JAUNE; g.fillRect(0, 0, L, H); carte(jourI, 0, L); } else { g.fillStyle = GRIS; g.fillRect(0, 0, L, H); carte(nuit, 0, L); const pas = Math.max(6, L / 120); for (let x = 0; x < L; x += pas) { const j = jour(x + pas / 2, q); if (j <= .003) continue; g.globalAlpha = j; g.fillStyle = JAUNE; g.fillRect(x, 0, pas + .7, H); carte(jourI, x, pas + .7); } g.globalAlpha = 1; }
+    const vifs = []; for (const b of P) { if (b.ok) continue; const e = eclot(b, q); if (e >= 1) { b.ok = 1; ballon(fg, b, 1); } else if (e > 0) vifs.push([b, e]); } g.drawImage(fait, 0, 0, L, H); for (const [b, e] of vifs) ballon(g, b, e); }
+  const DUREE = 4800; function tourne(ms) { if (!t0) t0 = ms; a = (ms - t0 - 250) / DUREE * 1.12; peint(Math.max(0, a)); if (a < 1.12) pose = requestAnimationFrame(tourne); else { pose = 0; minuteur = setTimeout(raconte, 700); } }
+  /* quelques communes prennent la parole, une fois chacune, puis la carte se tait */
+  const E = $('etiq'); function raconte() { n++; E.classList.remove('la'); if (n >= FAITS.length) return; minuteur = setTimeout(() => { const [c, x, y, nom, dit] = FAITS[n], X = ox + x * s, Y = oy + y * s; E.href = './#' + c; E.replaceChildren(Object.assign(document.createElement('b'), { textContent: nom }), dit); const w = E.offsetWidth, u = Math.max(10, Math.min(L - w - 10, X - w / 2)); E.style.transform = `translate(${u}px,${Y - E.offsetHeight - 16}px)`; E.style.setProperty('--p', Math.max(18, Math.min(w - 18, X - u)) + 'px'); E.classList.add('la'); minuteur = setTimeout(attend, 3400); }, n ? 420 : 0); }
+  const attend = () => { if (E.matches(':hover,:focus-visible')) minuteur = setTimeout(attend, 800); else raconte(); };
+  function lance() { cancelAnimationFrame(pose); clearTimeout(minuteur); E.classList.remove('la'); n = -1; t0 = 0; P.forEach(b => b.ok = 0); mesure(); pose = requestAnimationFrame(tourne); }
+  try { [nuit, jourI, bal] = await Promise.all(['pays-nuit.webp', 'pays-jour.webp', 'ballons.webp'].map(image)); await document.fonts.ready; } catch { document.documentElement.classList.remove('anime'); return; }
+  mesure(); if (calme) peint(1.2); else lance(); let l0 = innerWidth; addEventListener('resize', () => { if (innerWidth === l0 && L === haut.clientWidth && Math.abs(H - haut.clientHeight) < 90) return; l0 = innerWidth; const fini = !pose; mesure(); if (fini) { clearTimeout(minuteur); E.classList.remove('la'); peint(1.2); } });
+  $('revoir').addEventListener('click', () => { if (calme) return peint(1.2); lance(); });
+  /* la carte se prépare dès qu'on s'en approche */
+  let pret = 0; const prepare = () => { if (pret++) return; const l = document.createElement('link'); l.rel = 'prefetch'; l.href = 'donnees.js'; document.head.append(l); }; $('q').addEventListener('focus', prepare); document.querySelectorAll('a[href^="./"]').forEach(x => x.addEventListener('pointerenter', prepare));
+})();
 document.getElementById('f').addEventListener('submit', e => { e.preventDefault(); const v = document.getElementById('q').value.trim(); location.href = './' + (v ? '#q=' + encodeURIComponent(v) : ''); });
 document.getElementById('copier').addEventListener('click', async () => { const t = document.getElementById('cadre').textContent, f = document.getElementById('fait'); try { await navigator.clipboard.writeText(t); f.textContent = 'Copié.'; } catch { const s = getSelection(); s.selectAllChildren(document.getElementById('cadre')); f.textContent = 'Sélectionné : il reste à copier.'; } });
 </script>
