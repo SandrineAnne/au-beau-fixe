@@ -1,5 +1,8 @@
 # Au beau fixe
 
+## 1.0.2, 30 décembre 2026
+- L'adresse `decouvrir.html` ouvre l'outil lui-même. La page de présentation est à l'adresse `presentation.html`.
+
 ## 1.0.1, 30 décembre 2026
 - La page de présentation s'ouvre comme l'outil : le jour se lève, et la France se couvre de montgolfières. Quelques communes prennent ensuite la parole.
 

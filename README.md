@@ -4,7 +4,7 @@
 
 [![La carte de France couverte de montgolfières, une par commune](images/accueil.webp)](https://sandrineanne.github.io/au-beau-fixe/)
 
-### [➜ Ouvrir la carte](https://sandrineanne.github.io/au-beau-fixe/) · [➜ Découvrir l'outil](https://sandrineanne.github.io/au-beau-fixe/decouvrir.html) · [➜ Le garder sur un ordinateur](https://sandrineanne.github.io/au-beau-fixe/au-beau-fixe.html)
+### [➜ Ouvrir la carte](https://sandrineanne.github.io/au-beau-fixe/) · [➜ Découvrir l'outil](https://sandrineanne.github.io/au-beau-fixe/presentation.html) · [➜ Le garder sur un ordinateur](https://sandrineanne.github.io/au-beau-fixe/au-beau-fixe.html)
 
 C'est un cadeau aux communes, pour la fin de l'année 2026. Gratuit, libre, sans compte.
 
