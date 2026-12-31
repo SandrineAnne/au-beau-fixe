@@ -1,5 +1,8 @@
 # Au beau fixe
 
+## 1.1.2, 31 décembre 2026
+- **Mettre à jour sans crainte** : un lien en bas de l'outil dit si le fichier téléchargé est à jour, et une page explique comment le remplacer, pas à pas, sans perdre son travail. Rien ne part tout seul : il faut cliquer.
+
 ## 1.1.1, 31 décembre 2026
 - Les mentions légales et ce que deviennent les données, au bas des explications et sur la page de présentation. Demandé par un utilisateur.
 

@@ -19,7 +19,7 @@ PARTAGE = '''<meta name="description" content="À chaque commune de France, ce q
 <meta property="og:image" content="https://sandrineanne.github.io/au-beau-fixe/images/partage.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
 '''
 page = lire('src/page.html').replace('/*POLICE*/', FACE % 'block').replace('</title>\n', '</title>\n' + PARTAGE, 1)
-avant = balise(lire('src/earcut.min.js')) + balise('if(typeof earcut!=="function")window.earcut=earcut.default||earcut.earcut;') + balise(lire('src/scenes.js') + '\n' + lire('src/phrases.js') + '\n' + lire('src/papier.js')) + balise(f'window.SITE="{version}"')
+avant = balise(lire('src/earcut.min.js')) + balise('if(typeof earcut!=="function")window.earcut=earcut.default||earcut.earcut;') + balise(lire('src/scenes.js') + '\n' + lire('src/phrases.js') + '\n' + lire('src/papier.js')) + balise(f'window.SITE="{version}";window.NUMERO="{version}"')
 moteur = balise(lire('src/app.js'))
 shutil.rmtree(S, ignore_errors=True); S.mkdir()
 (S / 'index.html').write_text(page.replace('<!--SCRIPTS-->', avant + '<script src="donnees.js"></script>\n' + moteur), encoding='utf-8')

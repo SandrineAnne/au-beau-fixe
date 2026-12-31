@@ -54,6 +54,7 @@ Une erreur dans une commune, une idée de trésor ? [Écrire une carte postale](
 | Pour | Faire |
 |---|---|
 | **S'en servir sans Internet** | Enregistrer [ce fichier](https://sandrineanne.github.io/au-beau-fixe/au-beau-fixe.html) (6,5 Mo), puis l'ouvrir d'un double-clic |
+| **Mettre à jour un fichier déjà téléchargé** | [Pas à pas](https://sandrineanne.github.io/mettre-a-jour/#au-beau-fixe) : rien d'urgent, rien à casser |
 | **Envoyer le lien d'une commune** | Ajouter son code Insee : `https://sandrineanne.github.io/au-beau-fixe/#45155` |
 | **La poser sur le site de la mairie** | Copier la ligne ci-dessous, avec le code Insee de la commune |
 
