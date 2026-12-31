@@ -1,5 +1,8 @@
 # Au beau fixe
 
+## 1.1.1, 31 décembre 2026
+- Les mentions légales et ce que deviennent les données, au bas des explications et sur la page de présentation. Demandé par un utilisateur.
+
 ## 1.1.0, 31 décembre 2026
 - **Aucune compétition.** Les mentions « en tête », « sur le podium » et « parmi les 5 % de tête » ont disparu. L'outil dit où une fierté se remarque, jamais qui passe devant qui. Un essai le vérifie pour les 34 868 communes.
 - **Une version texte** : toutes les communes et toutes leurs fiertés, sans carte. Elle s'ouvre avec la première touche Tab, et prend le relais quand le navigateur ne sait pas dessiner la carte.
