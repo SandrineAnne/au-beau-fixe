@@ -1,5 +1,14 @@
 # Au beau fixe : ce qui rend chaque commune fière
 
+<p align="center">
+<a href="https://sandrineanne.github.io/au-beau-fixe/"><img src="https://sandrineanne.github.io/images/boutons/ouvrir.png" width="205" alt="Ouvrir l'outil, sans compte"></a>
+<a href="https://sandrineanne.github.io/#telecharger-au-beau-fixe"><img src="https://sandrineanne.github.io/images/boutons/telecharger.png" width="205" alt="Télécharger, pour s'en servir sans internet"></a>
+<a href="https://sandrineanne.github.io/mettre-a-jour/#au-beau-fixe"><img src="https://sandrineanne.github.io/images/boutons/mettre-a-jour.png" width="205" alt="Mettre à jour, pas à pas, sans rien casser"></a>
+<a href="https://sandrineanne.github.io/ecrire/?outil=au-beau-fixe"><img src="https://sandrineanne.github.io/images/boutons/aide.png" width="205" alt="Poser une question sur une carte postale"></a>
+</p>
+
+<p align="center"><b>Première visite ici ?</b> Rien à comprendre, rien à casser, pas de compte à créer. <a href="https://sandrineanne.github.io/premiere-visite/">GitHub, en deux minutes</a></p>
+
 **34 868 communes en France. Chacune a sa montgolfière, et de quoi être fière.**
 
 [![La carte de France couverte de montgolfières, une par commune](images/accueil.webp)](https://sandrineanne.github.io/au-beau-fixe/)
