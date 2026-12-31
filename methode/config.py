@@ -93,7 +93,7 @@ I = {
     'a_conseil': ('ensemble', .9, 'SRDET', 'Un conseil qui se renouvelle', 'La relève est déjà au conseil', '{v} % de moins de 35 ans au conseil municipal', 0, 'rne', 'au moins 2 membres de moins de 35 ans'),
     'a_elus': ('ensemble', 1.15, 'FSDET', 'Des élus parmi tous', 'Ici, la mairie, c’est tout le monde', '{v} habitants sur 100 siègent au conseil municipal', 0, 'rne', 'communes de 20 à 500 habitants, au moins 7 élus'),
     'a_centenaire': ('ensemble', 1.25, '*', 'Association centenaire', 'Plus de cent ans, toujours debout', 'une association née en {an}, toujours déclarée active : {t}', 0, 'rna_anc', 'dernière déclaration depuis 2019'),
-    'x_lien': ('ensemble', 1.7, '*', 'Le goût des autres', 'Engagée sur tous les terrains', 'associations, sport et participation, tous trois dans le quart de tête du département', 0, 'croise', 'trois indicateurs, tous dans le quart de tête'),
+    'x_lien': ('ensemble', 1.7, '*', 'Le goût des autres', 'Engagée sur tous les terrains', 'associations, sport et participation : les trois se remarquent à l’échelle du département', 0, 'croise', 'trois indicateurs, chacun dans le quart le plus élevé du département'),
 
     'b_femmes': ('egalite', 1.2, 'SRDET', 'Emploi des femmes', 'Les femmes y ont toute leur place au travail', '{v} % des femmes de 25 à 54 ans ont un emploi', 0, 'insee_dc', 'au moins 100 femmes de cet âge'),
     'b_salaires': ('egalite', 1.4, 'FSRDE', 'Égalité salariale', "L'égalité avance sur la fiche de paie", 'un écart de salaire entre femmes et hommes réduit à {v} %', 1, 'insee_sal', 'communes de 2 000 habitants ou plus, équivalent temps plein'),
@@ -104,7 +104,7 @@ I = {
     'b_soins': ('egalite', 1.0, 'SRDET', 'Professionnels de santé', 'Bien entourée pour se soigner', '{v} professionnels de santé de proximité pour 1 000 habitants', 1, 'bpe', 'au moins 6 professionnels'),
     'b_fs': ('egalite', 1.0, '*', 'France services', 'Les droits, près de chez soi', 'une maison France services pour aider dans les démarches', 0, 'fs', 'liste officielle'),
     'b_college': ('egalite', 1.5, 'FSRDE', 'Un collège qui fait grandir', 'Un collège qui emmène plus loin que prévu', 'au {t}, {v} points de réussite au brevet au-dessus de l’attendu, en moyenne sur trois ans', 0, 'ivac', 'trois sessions positives, au moins 40 candidats'),
-    'x_egalite': ('egalite', 1.8, '*', 'L’égalité sur tous les plans', 'L’égalité, sur la paie comme sur le terrain', 'salaires, emploi des femmes et sport féminin, tous trois dans le quart de tête du département', 0, 'croise', 'trois indicateurs, tous dans le quart de tête'),
+    'x_egalite': ('egalite', 1.8, '*', 'L’égalité sur tous les plans', 'L’égalité, sur la paie comme sur le terrain', 'salaires, emploi des femmes et sport féminin : les trois se remarquent à l’échelle du département', 0, 'croise', 'trois indicateurs, chacun dans le quart le plus élevé du département'),
 
     'c_diplomes': ('partage', 1.2, 'FSRDET', 'Diplômes en progrès', 'Le niveau monte, pour de bon', '{v} points gagnés en onze ans par la part des diplômés du supérieur', 0, 'insee_dc', '2012-2023, au moins 250 personnes'),
     'c_etudes': ('partage', .9, 'SRDET', 'Poursuite d’études', 'On y encourage les études', '{v} % des 18-24 ans poursuivent leurs études', 0, 'insee_dc', 'au moins 60 jeunes'),
@@ -135,7 +135,7 @@ I = {
     'd_fondsvert': ('demain', 1.1, 'SRDE', 'Projets de transition', 'La transition, chantier après chantier', '{n} projet{s} de la commune soutenu{s} par le Fonds vert : {t}', 0, 'fvert', 'projets portés par la commune'),
     'd_fibre': ('demain', .35, '*', 'Fibre pour tous', 'Le très haut débit pour chacun', 'la fibre déployée pour {v} % des logements', 1, 'arcep', 'au moins 50 locaux'),
     'd_adresses': ('demain', .25, '*', 'Adresses certifiées', 'Chaque maison bien trouvée', 'toutes les adresses certifiées et partagées en données ouvertes', 0, 'ban', 'au moins 40 adresses'),
-    'x_transition': ('demain', 1.7, '*', 'La transition sur tous les fronts', 'La transition avance sur tous les fronts', 'solaire, sobriété et recharge électrique, tous trois dans le quart de tête du département', 0, 'croise', 'trois indicateurs, tous dans le quart de tête'),
+    'x_transition': ('demain', 1.7, '*', 'La transition sur tous les fronts', 'La transition avance sur tous les fronts', 'solaire, sobriété et recharge électrique : les trois se remarquent à l’échelle du département', 0, 'croise', 'trois indicateurs, chacun dans le quart le plus élevé du département'),
 
     'e_foret': ('vivant', .9, 'SRDET', 'Forêts et milieux naturels', 'Un poumon vert, un vrai', '{v} % du territoire en forêts et milieux naturels', 0, 'clc', 'au moins 20 % du territoire'),
     'e_eau': ('vivant', 1.1, 'SRDET', 'Eaux et zones humides', 'Une commune née de l’eau', '{v} % du territoire en eau et zones humides', 0, 'clc', 'au moins 3 % du territoire'),

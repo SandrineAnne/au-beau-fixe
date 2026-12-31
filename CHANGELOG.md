@@ -1,5 +1,14 @@
 # Au beau fixe
 
+## 1.1.0, 31 décembre 2026
+- **Aucune compétition.** Les mentions « en tête », « sur le podium » et « parmi les 5 % de tête » ont disparu. L'outil dit où une fierté se remarque, jamais qui passe devant qui. Un essai le vérifie pour les 34 868 communes.
+- **Une version texte** : toutes les communes et toutes leurs fiertés, sans carte. Elle s'ouvre avec la première touche Tab, et prend le relais quand le navigateur ne sait pas dessiner la carte.
+- **Confort de lecture** : arrêter les mouvements, agrandir le texte, renforcer les contrastes. Les réglages restent sur l'appareil.
+- Écouter la phrase d'une commune, quand une voix française est installée sur l'appareil.
+- Au clavier, chercher une commune mène à sa fiche. Le titre de l'onglet donne le nom de la commune.
+- Les données ne changent pas, sauf trois phrases qui parlaient de « quart de tête ».
+- Les essais ajoutent les règles d'accessibilité qu'une machine sait vérifier (axe-core), sur trois tailles d'écran. Ce n'est pas un audit.
+
 ## 1.0.2, 30 décembre 2026
 - L'adresse `decouvrir.html` ouvre l'outil lui-même. La page de présentation est à l'adresse `presentation.html`.
 

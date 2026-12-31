@@ -22,6 +22,7 @@ a{color:inherit;text-underline-offset:3px}
 </style>
 </head>
 <body>
+<a id="evite" href="#texte">Lire la version texte, sans carte</a>
 <style>
 #monde{position:fixed;inset:0;touch-action:none;cursor:grab;user-select:none;-webkit-user-select:none}
 #monde.tire{cursor:grabbing}#monde.vise{cursor:pointer}
@@ -141,6 +142,7 @@ body.vol #pan{visibility:hidden}
   <button id="incline" type="button" aria-label="Coucher la carte en paysage" aria-pressed="false"><svg width="22" height="22" viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"><path d="M1.5 18h19L16 9H6z"/><path d="M11 5V1.5M8.500 3.500h5"/></svg></button>
   </div><div><button id="aube" type="button" aria-label="Rejouer le lever du jour"><svg width="22" height="22" viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M5 15a6 6 0 0112 0M1.5 19h19M11 2v3.500M3.200 6.200l2.300 2.300M18.800 6.200l-2.300 2.300"/></svg></button>
   <button id="son" type="button" aria-label="Activer le son" aria-pressed="false"><svg width="22" height="22" viewBox="0 0 22 22" fill="currentColor"><path d="M3 8h4l5-4.5v15L7 14H3z"/><path d="M15 7.500a5 5 0 010 7M17.500 4.800a9 9 0 010 12.4" fill="none" stroke="currentColor" stroke-width="2.200" stroke-linecap="round"/></svg></button>
+  <button id="confortbt" type="button" aria-label="Confort de lecture"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="4.500" r="2"/><path d="M4 9.500h16M12 9.500v5M12 14.500l-3.500 7M12 14.500l3.500 7"/></svg></button>
   <button id="aidebt" type="button" aria-label="Prise en main"><b style="font-size:22px">?</b></button></div>
 </div>
 <section id="vol" hidden aria-label="Voyage en cours"></section>
@@ -152,6 +154,17 @@ body.vol #pan{visibility:hidden}
   <button class="grand" id="aide-ok" type="button" style="justify-content:center">Commencer</button>
 </div></div>
 <style>
+#evite{position:fixed;left:12px;top:-90px;z-index:70;background:var(--encre);color:#fff;padding:13px 18px;border-radius:12px;font-weight:600}#evite:focus{top:12px}
+#texte{position:fixed;inset:0;z-index:40;background:var(--papier);overflow:auto;font-size:18px;line-height:1.5}.tx{max-width:780px;margin:0 auto;padding:28px 22px 80px}.tx h1{font-size:clamp(34px,6vw,50px);line-height:1.02;font-weight:700;margin-top:22px}.tx h1:focus,.tx h2:focus,#titre:focus{outline:none}.tx h2{font-size:24px;line-height:1.2;font-weight:700;margin:34px 0 10px}.tx h3{font-size:22px;line-height:1.2;font-weight:700}#tx-m{margin-top:14px;padding:12px 16px;background:var(--or);border-radius:12px}
+#tx-l>li{border-top:1.5px solid var(--filet);padding:18px 0}#tx-l ul{margin-top:8px;padding-left:1.1em;list-style:disc}#tx-l ul li{margin-top:5px}.tx .puces{padding-left:1.1em;list-style:disc}.tx .regle{margin-top:8px}#tx-fo{display:flex;flex-wrap:wrap;gap:14px;margin-top:22px}#tx-fo label{flex:1 1 210px;font-weight:600}#tx-fo input,#tx-fo select{display:block;width:100%;height:50px;margin-top:5px;border:2px solid var(--encre);border-radius:12px;padding:0 12px;background:#fff;font-size:18px;font-weight:400}.puce:disabled{opacity:.5;cursor:default}
+#confort{border-radius:24px;padding:24px 24px 22px;width:min(420px,calc(100vw - 24px));max-height:calc(100dvh - 24px);overflow:auto}#confort h2{font-size:30px;line-height:1.05;font-weight:700;margin-bottom:12px}#confort label{display:flex;align-items:center;gap:14px;min-height:54px;border-top:1.5px solid var(--filet);font-size:18px;cursor:pointer}#confort input{width:26px;height:26px;accent-color:var(--encre);flex:none}#confort .grand{margin:12px 0}
+.lien{border:0;background:none;padding:0;text-decoration:underline;text-underline-offset:3px}button.lien{min-height:24px}
+.tx .intro{max-width:none}#q{text-overflow:ellipsis}.contraste #repli{border:2px solid #000}
+.grandtexte #pan,.grandtexte #vol,.grandtexte #aide>div,.grandtexte #confort,.grandtexte .tx{zoom:1.22}.grandtexte #vol{width:min(560px,calc((100vw - 24px)/1.22))}.grandtexte #aide>div,.grandtexte #confort{max-height:calc((100dvh - 24px)/1.22);width:min(430px,calc((100vw - 32px)/1.22))}
+.contraste{--encre:#000;--doux:#000;--filet:#000;--or:#fff}.contraste .une{background:#000!important}.contraste .tuile,.contraste .puce,.contraste .mini,.contraste .micro,.contraste .lumiere,.contraste .tresors li,.contraste #outils div,.contraste #vol{border:2px solid #000}.contraste .tuile small,.contraste details p,.contraste details li,.contraste .tresors b,.contraste #vol .t{color:#000!important}.contraste .grand small{color:#fff}.contraste #q::placeholder{color:#000}.contraste .themes button[aria-pressed=false]{opacity:.75;text-decoration:line-through}
+.calme *,.calme *::before,.calme *::after{animation:none!important;transition:none!important}
+@media(max-width:760px){.grandtexte #pan{height:min(47.5vh,426px)}#outils button{width:40px!important}}@media(max-width:350px){#aube{display:none!important}}
+@media print{body.lecture>*:not(#texte){display:none!important}body.lecture{overflow:visible}body.lecture #texte{position:static;overflow:visible}}
 dialog{border:0;padding:0;color:var(--encre);background:#fff}dialog::backdrop{background:rgba(23,32,63,.55)}
 #papier h2{font-size:clamp(24px,3vw,34px);line-height:1.05;font-weight:700}
 .fort{background:var(--encre);color:#fff;border-color:var(--encre)}.fort:hover{background:#352c78}
@@ -160,6 +173,20 @@ dialog{border:0;padding:0;color:var(--encre);background:#fff}dialog::backdrop{ba
 #papier p{font-size:14px;color:var(--doux);margin:8px auto 0;width:min(calc(100vw - 64px),calc((100dvh - 206px)*1.4097))}
 .deux{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:12px 0 4px}.deux.seul{grid-template-columns:1fr}.mini{display:flex;align-items:center;gap:9px;min-height:48px;padding:6px 12px;border-radius:12px;background:#FFD12B;color:#17203F;font:600 16px Gabarito,sans-serif;text-align:left;border:0;cursor:pointer}.mini:hover{background:#FFC400}
 </style>
+<dialog id="confort" aria-labelledby="cf-h"><h2 id="cf-h">Confort de lecture</h2>
+  <label><input type="checkbox" id="cf-m"><span>Arrêter les mouvements</span></label><label><input type="checkbox" id="cf-t"><span>Agrandir le texte</span></label><label><input type="checkbox" id="cf-c"><span>Renforcer les contrastes</span></label>
+  <button class="grand" id="cf-l" type="button"><span>Lire la version texte<small>Toutes les communes, sans carte</small></span></button><button class="puce" id="cf-x" type="button">Fermer</button>
+</dialog>
+<main id="texte" hidden><div class="tx">
+  <button class="puce" id="tx-x" type="button">Revenir à la carte</button>
+  <h1 id="tx-h" tabindex="-1">Au beau fixe</h1><p class="intro">Un cadeau pour les 34 868 communes de France : à chacune, ce qui la rend fière.</p>
+  <p id="tx-m" hidden>Ce navigateur ne sait pas dessiner la carte. Tout son contenu est ici.</p>
+  <form id="tx-fo" role="search" onsubmit="return false"><label>Une commune<input id="tx-q" type="search" autocomplete="off"></label><label>Un département<select id="tx-d"></select></label><label>Un thème<select id="tx-t"></select></label></form>
+  <h2 id="tx-n" tabindex="-1" aria-live="polite"></h2><ul id="tx-l"></ul>
+  <nav class="chemins" aria-label="Pages"><button class="puce" id="tx-av" type="button">Page précédente</button><button class="puce" id="tx-ap" type="button">Page suivante</button></nav>
+  <h2>À savoir</h2><ul class="puces"><li>Chaque commune brille quelque part : c’est le but. Ce n’est pas un palmarès.</li><li>Films, tableaux, jumelages et lieux de naissance viennent de Wikidata, une base collaborative : à confirmer avant de les citer.</li><li>Les chiffres décrivent une période, pas la semaine dernière.</li></ul>
+  <h2>Les sources</h2><ul class="puces" id="tx-src"></ul>
+</div></main>
 <dialog id="papier" aria-labelledby="pa-t">
   <div id="pa-l"><h2 id="pa-t"></h2><button class="puce" id="pa-x" type="button">Fermer</button></div><button id="pa-v" type="button" aria-label="Retourner la carte"></button>
   <div class="chemins" id="pa-b"><button class="puce fort" id="pa-r" type="button">Voir le verso</button><button class="puce" id="pa-1" type="button">Carte postale, PDF</button><button class="puce" id="pa-4" type="button">Planche de 4, PDF</button><button class="puce" id="pa-i" type="button">Image du recto</button><button class="puce" id="pa-m" type="button">Copier un petit mot</button></div>
